@@ -13,7 +13,7 @@
   --muted: #4A5A5E;
   --brand-sub: #3d5a5e;
   --eyebrow: #B4492F;
-  --eyebrow-light: #F4B4A3;
+  --eyebrow-light: #F7C1B2; /* lightened from #F4B4A3 to pass WCAG AA (4.8:1 on teal) */
   --footer-text: #E8ECEC;
   --footer-link: #9FD3CE;
   --footer-line: #3A474B;
@@ -106,4 +106,34 @@ svg { flex: none; }
 
 @media (max-width: 600px) {
   .section { padding-top: 64px; padding-bottom: 64px; }
+}
+
+/* Keyboard focus: a clear 3px ring (WCAG 2.4.7 / 2.4.11). */
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+.carehomes :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--white);
+}
+main:focus { outline: none; }
+
+/* Skip link: hidden until focused with the keyboard. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--teal);
+  color: var(--white);
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.skip-link:focus {
+  top: 16px;
+  color: var(--white);
+  outline-color: var(--coral);
 }

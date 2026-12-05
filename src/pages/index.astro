@@ -65,7 +65,7 @@ const faqs = [
   title="Riverside Pharmacy | NHS online pharmacy in Castleford & Wakefield"
   description="Free delivery of your NHS prescriptions from a friendly local team. Serving Castleford, Wakefield and patients across England."
 >
-  <main>
+  <main id="main">
     <!-- Hero -->
     <section id="top" class="container hero">
       <div class="hero-copy">
@@ -140,7 +140,7 @@ const faqs = [
           <p class="eyebrow eyebrow-light">For care homes</p>
           <h2 class="h2 h2-light">Reliable medicines support for care homes</h2>
           <p class="carehomes-text">We work with care homes across Castleford and the Wakefield district to keep monthly medicines cycles running smoothly, so your team can focus on residents.</p>
-          <a href="#carehomes" class="btn btn-coral btn-md">Book a call with our pharmacist</a>
+          <a href={tel} class="btn btn-coral btn-md">Book a call with our pharmacist</a>
         </div>
         <ul class="carehomes-list">
           {careHomePoints.map((point) => <li>{point}</li>)}
@@ -237,7 +237,8 @@ const faqs = [
     padding-top: 28px;
     padding-bottom: 28px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+    /* 4 across on desktop, 2×2 on tablet, stacked on phones (no orphans). */
+    grid-template-columns: repeat(4, 1fr);
     gap: 24px;
     font-size: 16px;
     font-weight: 500;
@@ -254,7 +255,8 @@ const faqs = [
     margin: 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    /* 3 across on desktop, stacked below that (avoids a 2 + 1 orphan). */
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
   .step {
@@ -315,7 +317,8 @@ const faqs = [
   /* Team */
   .team {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+    /* 4 across on desktop, 2×2 on tablet and phone (avoids a 3 + 1 orphan). */
+    grid-template-columns: repeat(4, 1fr);
     gap: 24px;
   }
   .team-photo { aspect-ratio: 1 / 1; border-radius: 20px; font-size: 15px; }
@@ -340,7 +343,18 @@ const faqs = [
   .h2-closing { margin-bottom: 16px; }
   .closing-text { margin-bottom: 28px; }
 
+  @media (max-width: 1000px) {
+    /* Once the photo stacks under the text, keep it from dominating the screen. */
+    .hero-photo { flex-basis: 100%; aspect-ratio: 16 / 9; }
+    .trust { grid-template-columns: repeat(2, 1fr); }
+    .steps { grid-template-columns: 1fr; }
+    .team { grid-template-columns: repeat(2, 1fr); gap: 20px 16px; }
+  }
+
   @media (max-width: 600px) {
+    .trust { grid-template-columns: 1fr; gap: 16px; }
+    /* The text link wraps under the button on phones; line it up with the copy. */
+    .hero-link { padding-left: 0; padding-right: 0; }
     .hero { padding-top: 48px; padding-bottom: 48px; gap: 32px; }
     .hero-lead { font-size: 19px; }
     .step { padding: 24px; }

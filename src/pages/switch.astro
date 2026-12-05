@@ -8,7 +8,7 @@ import site from '../data/site.json';
   description={`Nominate ${site.name} and we'll call you to set up free delivery of your NHS prescriptions.`}
   headerVariant="simple"
 >
-  <main class="switch">
+  <main id="main" class="switch">
     <h1>Switch to Riverside</h1>
     <p class="lead">Tell us a few details and we'll call you to set up your nomination. It's free, and you can change pharmacy at any time.</p>
 
@@ -111,7 +111,10 @@ import site from '../data/site.json';
     padding: 0 16px;
     border: 1px solid var(--option-border);
     border-radius: 12px;
+    cursor: pointer;
   }
+  .option input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--teal); }
+  .consent input { accent-color: var(--teal); }
 
   .row {
     display: grid;
