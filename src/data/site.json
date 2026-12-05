@@ -1,0 +1,20 @@
+{
+  "launched": false,
+  "name": "Riverside Pharmacy",
+  "phone": "[PHONE]",
+  "email": "[NHSMAIL ADDRESS]",
+  "hours": "Mon–Fri [HOURS]",
+  "owner": {
+    "company": "[COMPANY NAME]",
+    "companyNumber": "[NUMBER]"
+  },
+  "superintendent": {
+    "name": "[NAME]",
+    "gphcNumber": "[NUMBER]"
+  },
+  "premises": {
+    "gphcNumber": "[NUMBER]",
+    "address": "[ADDRESS]"
+  },
+  "gphcRegisterUrl": "https://www.pharmacyregulation.org/registers/pharmacy"
+}

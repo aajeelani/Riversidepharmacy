@@ -1,0 +1,37 @@
+---
+import '@fontsource/lexend/300.css';
+import '@fontsource/lexend/400.css';
+import '@fontsource/lexend/500.css';
+import '@fontsource/lexend/600.css';
+import '@fontsource/lexend/700.css';
+import '../styles/global.css';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description?: string;
+  headerVariant?: 'full' | 'simple';
+}
+
+const { title, description, headerVariant = 'full' } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {!site.launched && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#0F5C63" />
+  </head>
+  <body>
+    <Header variant={headerVariant} />
+    <slot />
+    <Footer />
+  </body>
+</html>

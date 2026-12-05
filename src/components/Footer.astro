@@ -1,0 +1,75 @@
+---
+import site from '../data/site.json';
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-title">{site.name}</p>
+      <p>An NHS online pharmacy serving patients across England. We do not offer face-to-face services at our premises.</p>
+    </div>
+    <div>
+      <p class="footer-heading">Contact</p>
+      <p>
+        Phone: {site.phone}<br />
+        Email: {site.email}<br />
+        {site.hours}
+      </p>
+    </div>
+    <div>
+      <p class="footer-heading">Pharmacy details</p>
+      <p>
+        Owner: {site.owner.company}, company no. {site.owner.companyNumber}<br />
+        Superintendent Pharmacist: {site.superintendent.name}, GPhC {site.superintendent.gphcNumber}<br />
+        GPhC premises no. {site.premises.gphcNumber}<br />
+        Premises: {site.premises.address}<br />
+        <a href={site.gphcRegisterUrl}>Check our registration with the GPhC</a>
+      </p>
+    </div>
+  </div>
+  <div class="container footer-links">
+    <!-- TODO: point these at the real policy pages once they exist. -->
+    <a href="/#top">Privacy</a>
+    <a href="/#top">Terms</a>
+    <a href="/#top">Complaints</a>
+    <a href="/#top">Accessibility</a>
+    <a href="/#top">Cookies</a>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--ink);
+    color: var(--footer-text);
+    font-size: 15px;
+  }
+  .site-footer p { margin: 0; }
+  .site-footer a { color: var(--footer-link); }
+  .footer-grid {
+    padding-top: 56px;
+    padding-bottom: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 32px;
+    overflow-wrap: anywhere;
+  }
+  .site-footer .footer-title {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .site-footer .footer-heading {
+    margin: 0 0 8px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .footer-links {
+    padding-top: 20px;
+    padding-bottom: 40px;
+    border-top: 1px solid var(--footer-line);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+</style>

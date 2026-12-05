@@ -1,0 +1,64 @@
+---
+import Logo from './Logo.astro';
+import site from '../data/site.json';
+import { telHref } from '../lib/format';
+
+interface Props {
+  /** "full" = homepage nav; "simple" = logo + call button (switch page). */
+  variant?: 'full' | 'simple';
+}
+
+const { variant = 'full' } = Astro.props;
+const tel = telHref(site.phone);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    {variant === 'full' ? (
+      <>
+        <Logo href="#top" />
+        <nav aria-label="Main" class="nav">
+          <a href="/#how">How to switch</a>
+          <a href="/#services">Services</a>
+          <a href="/#carehomes">Care homes</a>
+          <a href="/#faqs">FAQs</a>
+          <a href={tel} class="btn btn-outline btn-sm">Call {site.phone}</a>
+        </nav>
+      </>
+    ) : (
+      <>
+        <Logo href="/" />
+        <a href={tel} class="btn btn-outline btn-sm">Prefer to talk? Call {site.phone}</a>
+      </>
+    )}
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--cream);
+    border-bottom: 1px solid var(--line);
+  }
+  .header-inner {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 24px;
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .nav a { text-decoration: none; }
+
+  @media (max-width: 600px) {
+    .nav { gap: 8px 20px; }
+  }
+</style>
